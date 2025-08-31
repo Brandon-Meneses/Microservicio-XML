@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Buscador XPath</title>
+    <style>
+        :root { --bg:#f7f8fa; --card:#fff; --primary:#2b6cb0; --text:#1a202c; --muted:#718096; }
+        * { box-sizing: border-box; }
+        body { margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif; background:var(--bg); color:var(--text); }
+        .container { max-width:1000px; margin:40px auto; padding:0 16px; }
+        .title { font-size:28px; font-weight:700; margin-bottom:8px; }
+        .subtitle { color:var(--muted); margin-bottom:24px; }
+        .card { background:var(--card); border-radius:16px; padding:20px; box-shadow:0 10px 25px rgba(0,0,0,.06); }
+        .row { display:grid; grid-template-columns:1fr 360px; gap:16px; }
+        .field { margin-bottom:12px; }
+        label { display:block; font-size:14px; color:var(--muted); margin-bottom:6px; }
+        textarea, input[type="text"] { width:100%; border:1px solid #e2e8f0; border-radius:12px; padding:12px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size:14px; background:#fff; }
+        textarea { min-height:300px; resize:vertical; }
+        .actions { display:flex; gap:12px; margin-top:12px; }
+        .btn { appearance:none; border:0; border-radius:12px; padding:10px 16px; font-weight:600; cursor:pointer; }
+        .btn-primary { background:var(--primary); color:#fff; }
+        .btn-ghost { background:transparent; color:var(--primary); border:1px solid #cbd5e0; }
+        .panel { background:#fff; border:1px dashed #e2e8f0; border-radius:12px; padding:14px; white-space:pre-wrap; }
+        .muted { color:var(--muted); font-size:14px; }
+        .badge { display:inline-block; background:#edf2f7; color:#2d3748; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:600; }
+        .error { background:#fff5f5; border:1px solid #feb2b2; color:#9b2c2c; padding:12px; border-radius:12px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="title">Buscador XPath</div>
+    <div class="subtitle">Pega un XML, escribe una expresión XPath y obtén el valor.</div>
+
+    <form method="post" action="/ui/xpath">
+        <div class="row card">
+            <div>
+                <div class="field">
+                    <label for="xmlInput">XML de entrada</label>
+                    <textarea id="xmlInput" name="xmlInput" spellcheck="false" th:text="${xmlInput}"></textarea>
+                    <div class="muted">Sugerencia: <span class="badge">/ui/xpath?sample=1</span> carga un ejemplo.</div>
+                </div>
+            </div>
+
+            <div>
+                <div class="field">
+                    <label for="expr">Expresión XPath</label>
+                    <input id="expr" type="text" name="expr" placeholder="/person/address/city/text()" th:value="${expr}">
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-primary" type="submit">Buscar</button>
+                    <a class="btn btn-ghost" href="/ui/xpath?sample=1">Cargar ejemplo</a>
+                </div>
+
+                <div style="height:12px"></div>
+
+                <div th:if="${error != null}" class="error" th:text="${error}">Error</div>
+
+                <div class="field" th:if="${result != null}">
+                    <label>Resultado</label>
+                    <div class="panel" th:text="${result}">—</div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div style="height:14px"></div>
+    <div class="muted">Tip: ejemplos de XPath — <code>/person/name/text()</code>, <code>string(/person/address/@zip)</code>, <code>count(//city)</code>.</div>
+</div>
+</body>
+</html>
